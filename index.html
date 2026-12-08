@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#FF6B4A" />
+    <meta
+      name="description"
+      content="VoiceWarm — a short, easy animated voice warm-up for teachers and professional voice users."
+    />
+    <title>VoiceWarm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div id="app-shell" class="app-shell">
+      <div id="loading" class="loading-overlay" aria-live="polite">Loading…</div>
+
+      <!-- Language gate -->
+      <section id="screen-lang" class="screen" aria-label="Language picker">
+        <div class="lang-hero">
+          <canvas id="lang-milo" width="200" height="200" aria-hidden="true"></canvas>
+          <div class="logo">VoiceWarm</div>
+          <p id="lang-picker-sub">Coach cues and exercise text will use this language.</p>
+        </div>
+        <div class="lang-card">
+          <h2 id="lang-picker-title">Choose your language</h2>
+          <p class="sub" id="lang-picker-hint">English · 普通话 · 廣東話</p>
+          <div id="lang-options" class="lang-options" role="listbox"></div>
+          <button id="lang-continue" class="primary-btn" type="button" disabled>Continue</button>
+        </div>
+      </section>
+
+      <!-- Home — mirrors Android HomeScreen -->
+      <section id="screen-home" class="screen" aria-label="Home">
+        <div class="home-scroll">
+          <div class="hero">
+            <canvas id="home-milo" class="hero-milo" aria-hidden="true"></canvas>
+            <div class="hero-copy">
+              <div class="brand" id="home-brand">VoiceWarm</div>
+              <p class="tagline" id="home-tagline"></p>
+              <div class="hero-pill" id="hero-pill">Teacher · 5 min</div>
+            </div>
+            <button id="btn-change-lang" class="hero-lang" type="button">English</button>
+          </div>
+
+          <div class="section-label" id="label-scene">Your scene</div>
+          <div id="scenario-row" class="scenario-grid" role="listbox"></div>
+
+          <div class="section-label" id="label-length">How long</div>
+          <div id="length-row" class="length-row"></div>
+
+          <div class="section-label" id="label-sequence">Today's warm-up</div>
+          <div class="sequence-card">
+            <div id="sequence-strip" class="sequence-strip"></div>
+          </div>
+
+          <button id="btn-start" class="primary-btn start-btn" type="button">
+            <span class="play-icon">▶</span>
+            <span id="btn-start-label">Start warm-up · 5 min</span>
+          </button>
+
+          <div class="tip-card" id="tip-card">
+            <span class="tip-icon" aria-hidden="true">💧</span>
+            <span id="care-tip"></span>
+          </div>
+          <p class="safety-note" id="easy-note"></p>
+        </div>
+      </section>
+
+      <!-- Session -->
+      <section id="screen-session" class="screen session-screen" aria-label="Session">
+        <canvas id="scene-canvas" aria-hidden="true"></canvas>
+        <div class="paused-badge" id="paused-badge">Paused</div>
+        <div class="session-chrome">
+          <div class="session-top">
+            <button id="btn-exit" class="ghost-btn" type="button" title="Exit">✕</button>
+            <div class="phase-meta">
+              <div class="title" id="phase-title">—</div>
+              <div class="sub" id="phase-sub">—</div>
+            </div>
+            <button id="btn-mute" class="ghost-btn" type="button" title="Mute">🔊</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="session-spacer"></div>
+          <div class="caption-bubble" id="caption-bubble"></div>
+          <div class="hint-line" id="hint-line"></div>
+          <div class="session-controls">
+            <button id="btn-prev" class="ctrl-btn" type="button">◀</button>
+            <button id="btn-pause" class="ctrl-btn primary" type="button">Pause</button>
+            <button id="btn-next" class="ctrl-btn" type="button">Skip</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Done -->
+      <section id="screen-done" class="screen done-screen" aria-label="Complete">
+        <canvas id="done-milo" class="done-milo" aria-hidden="true"></canvas>
+        <h1 id="done-title">All warmed up</h1>
+        <p class="ready" id="done-ready">You're ready!</p>
+        <div class="done-tip">
+          <strong id="done-tip-label">Voice care</strong>
+          <span id="done-tip"></span>
+        </div>
+        <button id="btn-home" class="primary-btn" type="button">Home</button>
+      </section>
+    </div>
+
+    <script type="module" src="./js/app.js?v=20261208b"></script>
+  </body>
+</html>
