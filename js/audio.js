@@ -198,7 +198,16 @@ export class AudioEngine {
     const a = new Audio(clip.url);
     a.volume = 1;
     this._narr = a;
-    a.play().catch(() => {});
+    if (this._guide) this._guide.volume = 0.22;
+    const restore = () => {
+      if (this._narr === a) {
+        this._narr = null;
+        if (this._guide && !this.muted) this._guide.volume = 0.85;
+      }
+    };
+    a.addEventListener("ended", restore, { once: true });
+    a.addEventListener("error", restore, { once: true });
+    a.play().catch(restore);
   }
 
   stopNarration() {
@@ -209,6 +218,7 @@ export class AudioEngine {
         /* ignore */
       }
       this._narr = null;
+      if (this._guide && !this.muted) this._guide.volume = 0.85;
     }
   }
 
