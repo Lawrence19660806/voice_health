@@ -6,73 +6,92 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#FF6B4A" />
+    <meta name="theme-color" content="#231932" />
     <meta
       name="description"
-      content="VoiceWarm — a short, easy animated voice warm-up for teachers and professional voice users."
+      content="VoiceWarm — a calm, guided voice warm-up for teachers and professional voice users."
     />
     <title>VoiceWarm</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/styles.css?v=20261213b" />
   </head>
   <body>
     <div id="app-shell" class="app-shell">
-      <div id="loading" class="loading-overlay" aria-live="polite">Loading…</div>
+      <div id="loading" class="loading-overlay" aria-live="polite">
+        <div class="spinner"></div>
+        <span id="loading-msg">Loading…</span>
+      </div>
 
       <!-- Language gate -->
       <section id="screen-lang" class="screen" aria-label="Language picker">
-        <div class="lang-hero">
-          <canvas id="lang-milo" width="200" height="200" aria-hidden="true"></canvas>
-          <div class="logo">VoiceWarm</div>
-          <p id="lang-picker-sub">Coach cues and exercise text will use this language.</p>
-        </div>
-        <div class="lang-card">
-          <h2 id="lang-picker-title">Choose your language</h2>
-          <p class="sub" id="lang-picker-hint">English · 普通话 · 廣東話</p>
+        <div class="lang-scroll">
+          <div class="wave-banner lang-banner">
+            <canvas id="lang-wave" class="wave-canvas" aria-hidden="true"></canvas>
+            <div class="lang-banner-row">
+              <canvas id="lang-mascot" class="lang-mascot" aria-hidden="true"></canvas>
+              <div class="lang-banner-copy">
+                <div class="brand-lg">VoiceWarm</div>
+                <div class="brand-sub">Studio Voice Coach</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lang-heading">
+            <h1 id="lang-picker-title">Choose your language</h1>
+            <p id="lang-picker-sub">选择语言 · 選擇語言</p>
+          </div>
+
           <div id="lang-options" class="lang-options" role="listbox"></div>
-          <button id="lang-continue" class="primary-btn" type="button" disabled>Continue</button>
         </div>
       </section>
 
-      <!-- Home — mirrors Android HomeScreen -->
+      <!-- Home — Warm Acoustic Studio -->
       <section id="screen-home" class="screen" aria-label="Home">
         <div class="home-scroll">
-          <div class="hero">
-            <canvas id="home-milo" class="hero-milo" aria-hidden="true"></canvas>
-            <div class="hero-copy">
-              <div class="brand" id="home-brand">VoiceWarm</div>
-              <p class="tagline" id="home-tagline"></p>
-              <div class="hero-pill" id="hero-pill">Teacher · 5 min</div>
+          <div class="wave-banner home-banner">
+            <canvas id="home-wave" class="wave-canvas" aria-hidden="true"></canvas>
+            <canvas id="home-mascot" class="home-mascot" aria-hidden="true"></canvas>
+            <div class="home-banner-right">
+              <div class="home-banner-text">
+                <div class="brand" id="home-brand">VoiceWarm</div>
+                <p class="tagline" id="home-tagline"></p>
+                <div class="hero-pill" id="hero-pill">Teacher · 5 min</div>
+              </div>
+              <button id="btn-change-lang" class="glass-pill-btn" type="button">English</button>
             </div>
-            <button id="btn-change-lang" class="hero-lang" type="button">English</button>
           </div>
 
           <div class="section-label" id="label-scene">Your scene</div>
           <div id="scenario-row" class="scenario-grid" role="listbox"></div>
 
-          <div class="section-label" id="label-length">How long</div>
+          <div class="section-label" id="label-length">Session length</div>
           <div id="length-row" class="length-row"></div>
 
-          <div class="section-label" id="label-sequence">Today's warm-up</div>
+          <div class="section-label" id="label-sequence">Warm-up sequence</div>
           <div class="sequence-card">
             <div id="sequence-strip" class="sequence-strip"></div>
           </div>
 
           <button id="btn-start" class="primary-btn start-btn" type="button">
-            <span class="play-icon">▶</span>
-            <span id="btn-start-label">Start warm-up · 5 min</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span id="btn-start-label">Begin warm-up · 5 min</span>
           </button>
 
-          <div class="tip-card" id="tip-card">
-            <span class="tip-icon" aria-hidden="true">💧</span>
+          <div class="tip-card" id="tip-card" role="button" tabindex="0">
+            <span class="tip-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+            </span>
             <span id="care-tip"></span>
           </div>
-          <p class="safety-note" id="easy-note"></p>
         </div>
       </section>
 
@@ -82,40 +101,77 @@
         <div class="paused-badge" id="paused-badge">Paused</div>
         <div class="session-chrome">
           <div class="session-top">
-            <button id="btn-exit" class="ghost-btn" type="button" title="Exit">✕</button>
+            <button id="btn-exit" class="icon-glass-btn" type="button" title="Exit" aria-label="Exit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
             <div class="phase-meta">
               <div class="title" id="phase-title">—</div>
               <div class="sub" id="phase-sub">—</div>
             </div>
-            <button id="btn-mute" class="ghost-btn" type="button" title="Mute">🔊</button>
+            <button id="btn-mute" class="icon-glass-btn" type="button" title="Mute" aria-label="Mute"></button>
+            <button id="btn-info" class="icon-glass-btn" type="button" title="How to" aria-label="How to">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
+            </button>
           </div>
-          <div class="progress-track" aria-hidden="true">
-            <div class="progress-fill" id="progress-fill"></div>
-          </div>
+          <div id="phase-dots" class="phase-dots" aria-hidden="true"></div>
+
           <div class="session-spacer"></div>
-          <div class="caption-bubble" id="caption-bubble"></div>
-          <div class="hint-line" id="hint-line"></div>
+
+          <div class="caption-bar" id="caption-bar">
+            <div class="speaking-bars" id="speaking-bars" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="hint-dot" id="hint-dot" aria-hidden="true"></div>
+            <div class="caption-text" id="caption-text"></div>
+          </div>
+
           <div class="session-controls">
-            <button id="btn-prev" class="ctrl-btn" type="button">◀</button>
-            <button id="btn-pause" class="ctrl-btn primary" type="button">Pause</button>
-            <button id="btn-next" class="ctrl-btn" type="button">Skip</button>
+            <button id="btn-prev" class="ctrl-circle-btn" type="button" aria-label="Previous">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+              </svg>
+            </button>
+            <button id="btn-pause" class="ctrl-pill-btn" type="button">Pause</button>
+            <button id="btn-next" class="ctrl-circle-btn" type="button" aria-label="Next">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Exercise Guide Sheet -->
+        <div id="guide-backdrop" class="sheet-backdrop">
+          <div class="guide-sheet" role="dialog" aria-modal="true">
+            <div class="sheet-handle"></div>
+            <h2 id="guide-title"></h2>
+            <p class="guide-why" id="guide-why"></p>
+            <ol id="guide-steps" class="guide-steps"></ol>
+            <div id="guide-note" class="guide-note"></div>
+            <button id="btn-close-guide" class="sheet-close-btn" type="button">OK</button>
           </div>
         </div>
       </section>
 
       <!-- Done -->
       <section id="screen-done" class="screen done-screen" aria-label="Complete">
-        <canvas id="done-milo" class="done-milo" aria-hidden="true"></canvas>
-        <h1 id="done-title">All warmed up</h1>
-        <p class="ready" id="done-ready">You're ready!</p>
-        <div class="done-tip">
-          <strong id="done-tip-label">Voice care</strong>
-          <span id="done-tip"></span>
+        <div class="done-emblem-wrap">
+          <canvas id="done-emblem" class="done-emblem" aria-hidden="true"></canvas>
+          <canvas id="done-mascot" class="done-mascot" aria-hidden="true"></canvas>
         </div>
-        <button id="btn-home" class="primary-btn" type="button">Home</button>
+        <h1 id="done-title">Your voice is ready</h1>
+        <p class="done-meta" id="done-meta"></p>
+        <div class="done-tip" id="done-tip"></div>
+        <p class="done-easy" id="done-easy"></p>
+        <button id="btn-home" class="done-btn" type="button">Done</button>
       </section>
     </div>
 
-    <script type="module" src="./js/app.js?v=20261208b"></script>
+    <script type="module" src="./js/app.js?v=20261213b"></script>
   </body>
 </html>
